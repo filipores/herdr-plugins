@@ -1,0 +1,36 @@
+name: Tests
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        plugin: [herdr-session-details, herdr-spaces-status, herdr-spaces-helpers]
+        node: [22]
+        include:
+          - plugin: herdr-session-details
+            node: 24
+    defaults:
+      run:
+        working-directory: plugins/${{ matrix.plugin }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ matrix.node }}
+      - if: matrix.plugin == 'herdr-session-details'
+        run: npm test
+      - if: matrix.plugin == 'herdr-session-details'
+        run: npm pack --dry-run
+      - if: matrix.plugin == 'herdr-spaces-status'
+        run: |
+          node --experimental-vm-modules checks/spaces-glow.cjs
+          node --experimental-vm-modules --test checks/*.test.mjs
+      - if: matrix.plugin == 'herdr-spaces-helpers'
+        run: node --experimental-vm-modules checks/spaces-helpers.cjs

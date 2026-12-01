@@ -4,7 +4,7 @@
 
 ## Clients
 
-Pass only the clients you use to `node install.mjs`: `pi`, `claude`, `codex`, or a combination. No arguments installs only the panel.
+From `plugins/herdr-session-details/`, pass only the clients you use to `node install.mjs`: `pi`, `claude`, `codex`, or a combination. No arguments installs only the panel.
 
 - **Pi:** adds `extensions/herdr-live-status/index.ts` to your Pi agent directory. Run `/reload`. Don't also install the package as a Pi extension: that would load the adapter twice.
 - **Claude Code:** wraps its status-line command, preserving stdin and output. The previous command is saved in `~/.claude/herdr-session-details-statusline.json`. Restart Claude.
@@ -66,7 +66,7 @@ Client JSON backups sit beside the originals as `.backup-*`; mod and Pi-extensio
 
 ## Development
 
-From the source checkout:
+From `plugins/herdr-session-details/`:
 
 ```sh
 npm test

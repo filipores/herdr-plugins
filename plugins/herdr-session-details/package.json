@@ -4,7 +4,7 @@
   "private": true,
   "license": "MIT",
   "description": "A quiet Herdr session panel for Pi, Claude Code and Codex CLI",
-  "repository": { "type": "git", "url": "https://github.com/filipores/herdr-session-details.git" },
+  "repository": { "type": "git", "url": "https://github.com/filipores/herdr-plugins.git", "directory": "plugins/herdr-session-details" },
   "type": "module",
   "engines": { "node": ">=22.19.0" },
   "keywords": ["herdr-mod", "pi-package"],

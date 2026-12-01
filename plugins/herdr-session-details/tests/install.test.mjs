@@ -71,7 +71,7 @@ test("an unrelated mod is never overwritten without explicit replacement", async
 test("installed mod includes its license and links to docs without copying catalog assets", async t => {
   const paths = await setup(t);
   const target = await install([], paths);
-  assert.match(await readFile(join(target, "README.md"), "utf8"), /https:\/\/github\.com\/filipores\/herdr-session-details#readme/);
+  assert.match(await readFile(join(target, "README.md"), "utf8"), /https:\/\/github\.com\/filipores\/herdr-plugins\/tree\/main\/plugins\/herdr-session-details#readme/);
   assert.equal(await readFile(join(target, "LICENSE"), "utf8"), await readFile(new URL("../LICENSE", import.meta.url), "utf8"));
   await assert.rejects(access(join(target, "RECIPE.md")));
   await assert.rejects(access(join(target, "preview.png")));

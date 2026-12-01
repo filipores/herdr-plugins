@@ -17,7 +17,7 @@ Support depends on the **client**, not the model selected inside it. Verify a mi
 
 ## Required host setup
 
-The mod runs on the display machine, but status is emitted where the agent runs. A local bridge does **not** cover Pi sessions on an SSH server. Run this from the repository with Node **22.18+** and `hc` available:
+The mod runs on the display machine, but status is emitted where the agent runs. A local bridge does **not** cover Pi sessions on an SSH server. Run this from `plugins/herdr-spaces-status/` with Node **22.18+** and `hc` available:
 
 ```sh
 node scripts/status-setup.mjs
@@ -54,7 +54,7 @@ Exit **1** means action is needed (including reload after installation); **0** m
 
 The questionnaire tool's custom UI can leave Pi reporting `working` while it awaits input. This bridge connects its `rpiv:ask-user:blocked` events to native terminal status, only in interactive Herdr sessions (`HC_TERMINAL_ID`). Current questionnaire versions track concurrent questions by ID. Version 2.11 sends only paired `active: true/false` events; the bridge counts those waits separately. Native permission/auth blocks retain priority, and the latest native report is restored when questions close.
 
-Install separately, **only with explicit permission**. Stop if the destination exists; do not overwrite another extension. From the repository root:
+Install separately, **only with explicit permission**. Stop if the destination exists; do not overwrite another extension. From `plugins/herdr-spaces-status/`:
 
 ```sh
 mkdir -p ~/.pi/agent/extensions
@@ -75,7 +75,7 @@ When operating through `hc`, use native key input in an idle session with an emp
 
 The TUI bridge observes the selected session family, including pending requests from child sessions. It reports working/retry, question/permission waits, completion, errors and interruption through OSC 7501. Unrelated session families do not affect this terminal.
 
-Install separately, **only with explicit permission**. Stop if the destination exists. From the repository root:
+Install separately, **only with explicit permission**. Stop if the destination exists. From `plugins/herdr-spaces-status/`:
 
 ```sh
 mkdir -p ~/.config/opencode

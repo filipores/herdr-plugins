@@ -1,6 +1,6 @@
 # Spaces Helpers
 
-A Spaces sidebar for the Herdr desktop app that shows the helpers an agent starts with `hc run`, folded under that agent's space. Everything from [Spaces Status](https://github.com/filipores/herdr-spaces-status/blob/main/RECIPE.md) stays: build that first, then add what follows.
+A Spaces sidebar for the Herdr desktop app that shows the helpers an agent starts with `hc run`, folded under that agent's space. Everything from [Spaces Status](../herdr-spaces-status/RECIPE.md) stays: build that first, then add what follows.
 
 ![Spaces Helpers](preview.png)
 
@@ -40,6 +40,8 @@ A Spaces sidebar for the Herdr desktop app that shows the helpers an agent start
 - `bin/hc-tab` needs `HC_TERMINAL_ID` (run it from an agent in Herdr), `hc`, `herdr-app` and `python3`.
 
 ## Done when
+
+Run these checks from `plugins/herdr-spaces-helpers/`.
 
 - `herdr-app check mods/spaces-helpers` passes and `herdr-app status` lists no errors.
 - `node --experimental-vm-modules checks/spaces-helpers.cjs` passes: Spaces Status's glow, pulse, drag and navigation cases plus folding, the waiting label, breathing, the orange mark and focus/peek routing.

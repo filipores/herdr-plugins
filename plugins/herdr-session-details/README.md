@@ -9,8 +9,8 @@ Model, effort and context for your focused [Herdr](https://herdr.dev) terminal, 
 Requires **Node.js 22.19+**, Herdr and `hc` on your PATH.
 
 ```sh
-git clone https://github.com/filipores/herdr-session-details.git
-cd herdr-session-details
+git clone https://github.com/filipores/herdr-plugins.git
+cd herdr-plugins/plugins/herdr-session-details
 node install.mjs pi
 herdr-app do mod.open --name session-details
 ```
@@ -35,4 +35,4 @@ Adapters publish status metadata to the panel, never chat text or credentials. S
 
 Tested on macOS. See [compatibility notes](docs/guide.md#compatibility) for verified client versions and remaining limits.
 
-[Setup & troubleshooting](docs/guide.md) · [Rebuild recipe](RECIPE.md) · [Report an issue](https://github.com/filipores/herdr-session-details/issues) · [MIT license](LICENSE)
+[Setup & troubleshooting](docs/guide.md) · [Rebuild recipe](RECIPE.md) · [Report an issue](https://github.com/filipores/herdr-plugins/issues) · [MIT license](LICENSE)

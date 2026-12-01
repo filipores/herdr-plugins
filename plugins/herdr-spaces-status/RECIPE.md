@@ -41,7 +41,7 @@ A replacement Spaces sidebar for the Herdr desktop app, with agent status direct
 ## Watch out
 
 - This is for the native **Herdr App**, not the terminal-only Herdr configuration.
-- **Host setup is mandatory:** run `node scripts/status-setup.mjs` from this repo before declaring installation complete. It checks local and all machines registered with `hc machine ls`; an unreachable host is an unresolved result, not a skipped success. Repeat after adding/reconnecting hosts or updating clients.
+- **Host setup is mandatory:** run `node scripts/status-setup.mjs` from `plugins/herdr-spaces-status/` before declaring installation complete. It checks local and all machines registered with `hc machine ls`; an unreachable host is an unresolved result, not a skipped success. Repeat after adding/reconnecting hosts or updating clients.
 - Pi/OpenCode bridges are separate from the mod and belong on each machine running that client. See [host setup](integrations/README.md#required-host-setup). After explicit approval of each target, use `--install-pi HOST` for a missing compatible Pi bridge; never overwrite differing files or silently edit OpenCode config. The sidebar itself must not install extensions, infer questions or modify agent states.
 - Never overwrite a user's existing mod, layout or keybindings. If `spaces-glow` already exists, stop or rename the new copy and its layout reference.
 - Copying a `place: "none"` mod alone does not make it visible. Explicitly replace the existing Spaces block. Do not create a duplicate sidebar.

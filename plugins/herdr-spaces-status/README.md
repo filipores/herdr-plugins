@@ -17,15 +17,15 @@ Requires the **Herdr desktop app**, not the terminal-only `herdr` program. Check
 
 Ask your agent:
 
-> Install https://github.com/filipores/herdr-spaces-status as a replacement for my Spaces sidebar. Read RECIPE.md and the code first. Preserve my layout, keybindings, and terminals; clone a shipped layout before changing it. Do not overwrite an existing mod with the same name.
+> Install <https://github.com/filipores/herdr-plugins/tree/main/plugins/herdr-spaces-status> as a replacement for my Spaces sidebar. Read RECIPE.md and the code in that directory first. Preserve my layout, keybindings, and terminals; clone a shipped layout before changing it. Do not overwrite an existing mod with the same name.
 
-For manual installation:
+For manual installation, run these steps from `plugins/herdr-spaces-status/` in your [monorepo clone](../../README.md#install):
 
 1. Read the [recipe](RECIPE.md), including its external-access disclosure and precautions.
 2. Copy `mods/spaces-glow/` into your Herdr app home's `mods/` directory (default: `~/.config/herdr-app/mods/`). Stop if that name already exists.
 3. In a **personal** layout, change the existing Spaces block's `content.mod` from `spaces` to `spaces-glow`. Keep its node ID as `sidebar`. Clone a shipped layout first; never edit Herdr's originals.
 4. Run `herdr-app check ~/.config/herdr-app/mods/spaces-glow`, then check `herdr-app status` for errors. Adjust the path if your app home differs.
-5. From this repository, run `node scripts/status-setup.mjs`. This mandatory, read-only preflight checks local and **every registered Herdr server**. Resolve or explicitly report each gap, then verify a real question/answer/cancel on each used host/client. See [host setup](integrations/README.md#required-host-setup). Installing the sidebar alone does not enable remote question reporting.
+5. Run `node scripts/status-setup.mjs`. This mandatory, read-only preflight checks local and **every registered Herdr server**. Resolve or explicitly report each gap, then verify a real question/answer/cancel on each used host/client. See [host setup](integrations/README.md#required-host-setup). Installing the sidebar alone does not enable remote question reporting.
 
 Copying the mod alone does not display it: `place: "none"` prevents a duplicate sidebar. The technical mod ID remains `spaces-glow` so existing layouts keep working. No layouts or keybindings are bundled.
 
@@ -52,7 +52,7 @@ The sidebar displays status reported by each client. The [host setup check](inte
 
 ## Checks
 
-From the repository root, with Node **22.18+** and Herdr App installed:
+From `plugins/herdr-spaces-status/`, with Node **22.18+** and Herdr App installed:
 
 ```sh
 node --experimental-vm-modules checks/spaces-glow.cjs
